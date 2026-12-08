@@ -528,7 +528,7 @@ window.addEventListener('DOMContentLoaded', () => {
             };
         }
 
-        const personalityRevealRows = Array.from(document.querySelectorAll('.personality-row'));
+        const personalityRevealRows = [];
         if (personalityRevealRows.length) {
             personalityRevealRows.forEach((row, index) => {
                 row.classList.add('scroll-reveal-item');
@@ -1239,6 +1239,13 @@ window.addEventListener('DOMContentLoaded', () => {
             let isVideoShowcaseVisible = false;
 
             const getActiveVideo = () => showcaseSlides[activeVideoIndex]?.querySelector('video');
+            const centerPlayButton = videoTrack.querySelector('.beauty-video-center-play');
+            // Gros bouton lecture centré, visible tant que la vidéo active est en pause
+            const updateCenterPlay = () => {
+                if (!(centerPlayButton instanceof HTMLButtonElement)) return;
+                const activeVideo = getActiveVideo();
+                centerPlayButton.hidden = !(activeVideo instanceof HTMLVideoElement) || !activeVideo.paused;
+            };
 
             const updateBeautyVideoDetails = () => {
                 const asset = window.cocoBeautyVideos?.[activeVideoIndex];
@@ -1296,6 +1303,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
                 videoCurrent.textContent = String(activeVideoIndex + 1);
                 videoTrack.classList.toggle('is-cta-active', !(activeVideo instanceof HTMLVideoElement));
+                updateCenterPlay();
                 updateBeautyVideoDetails();
             };
 
@@ -1319,6 +1327,22 @@ window.addEventListener('DOMContentLoaded', () => {
                 updateVideoShowcase();
             };
 
+            videoSlides.forEach(slide => {
+                const video = slide.querySelector('video');
+                if (!(video instanceof HTMLVideoElement)) return;
+                ['play', 'playing', 'pause', 'ended'].forEach(type => video.addEventListener(type, updateCenterPlay));
+            });
+            centerPlayButton?.addEventListener('click', () => {
+                const activeVideo = getActiveVideo();
+                if (!(activeVideo instanceof HTMLVideoElement)) return;
+                if (!activeVideo.getAttribute('src') && activeVideo.dataset.src) {
+                    activeVideo.src = activeVideo.dataset.src;
+                }
+                activeVideo.muted = false;
+                activeVideo.play().catch(error => {
+                    if (error.name !== 'AbortError') console.error('Impossible de lire la vidéo beauté.', error);
+                });
+            });
             previousVideoButton.addEventListener('click', () => moveToVideo(-1));
             nextVideoButton.addEventListener('click', () => moveToVideo(1));
             let dragStartX = null;

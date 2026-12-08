@@ -9564,3 +9564,90 @@ html body :is(
     border-color: #e8d5a5 !important;
     background: rgba(23, 18, 14, 0.82) !important;
 }
+
+/* =====================================================================
+   Mise en beauté : bouton lecture centré (grand écran comme mobile)
+   ===================================================================== */
+.beauty-video-center-play {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(232, 213, 165, 0.7);
+    border-radius: 50%;
+    background: rgba(24, 19, 15, 0.45);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transform: translate(-50%, -50%);
+    transition: background-color 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.beauty-video-center-play[hidden] {
+    display: none;
+}
+
+.beauty-video-center-play svg {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+    fill: currentColor;
+}
+
+@media (hover: hover) {
+    .beauty-video-center-play:hover {
+        background: rgba(24, 19, 15, 0.7);
+        transform: translate(-50%, -50%) scale(1.06);
+    }
+}
+
+.beauty-video-track.is-dragging .beauty-video-center-play {
+    opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .beauty-video-center-play {
+        width: 62px;
+        height: 62px;
+    }
+
+    .beauty-video-center-play svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* =====================================================================
+   Personnalités : photo en « blur fade-in » net et rapide (0,1 s)
+   ===================================================================== */
+.personality-row .personality-image {
+    filter: grayscale(1) blur(12px);
+    transform: none;
+    transition:
+        opacity 100ms ease-out,
+        filter 100ms ease-out,
+        visibility 0s linear 100ms;
+}
+
+.personality-row.is-active .personality-image {
+    filter: grayscale(1) blur(0);
+    transform: none;
+    transition:
+        opacity 100ms ease-out,
+        filter 100ms ease-out,
+        visibility 0s;
+}
+
+@media (max-width: 600px) {
+    .personality-row .personality-image,
+    .personality-row.is-active .personality-image {
+        transform: none;
+    }
+}

@@ -1,11 +1,11 @@
-const CACHE_NAME = 'coco-miracles-site-v94';
+const CACHE_NAME = 'coco-miracles-site-v95';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const CORE_ASSETS = [
     './index.html',
     './galerie-portfolio.html',
     './galerie-beaute.html',
     './event-planner.html',
-    './css/style.css?v=white-arrows-v1',
+    './css/style.css?v=center-play-v1',
     './css/galleries.css?v=titles-spacing-v1',
     './css/footer.css?v=ambroise-v2',
     './css/site-header.css?v=titles-v2',
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
     './js/portfolio-videos.js?v=local-video-gallery-v3',
     './js/portfolio-gallery.js?v=play-now-v1',
     './js/beauty-videos.js?v=beauty-gallery-v2',
-    './js/main.js?v=beauty-drag-v2',
+    './js/main.js?v=center-play-v1',
     './js/detail-content.js?v=detail-content-v3',
     './js/detail-sheet.js?v=detail-sheet-v1',
     './js/page-reveal.js?v=page-reveal-v4',
