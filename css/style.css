@@ -9404,3 +9404,114 @@ html.has-scroll-reveals .project-contact .scroll-reveal-item.is-revealed {
         transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
         visibility 0s;
 }
+
+/* =====================================================================
+   Boutons de défilement : style épuré et élégant
+   - Portfolio : pastille de verre sombre, filet doré, chevron fin
+   - Mise en beauté : chevrons dessinés (plus de caractères ‹ ›)
+   ===================================================================== */
+.portfolio-gallery .portfolio-gallery-arrow {
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(232, 213, 165, 0.55);
+    background: rgba(24, 19, 15, 0.42);
+    color: #f5f0e8;
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    transform: translateY(-50%) scale(0.92);
+    transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 320ms ease,
+        border-color 320ms ease,
+        color 320ms ease,
+        box-shadow 320ms ease;
+}
+
+.portfolio-gallery.can-scroll-left .portfolio-gallery-arrow-left,
+.portfolio-gallery.can-scroll-right .portfolio-gallery-arrow-right {
+    transform: translateY(-50%) scale(1);
+}
+
+.portfolio-gallery .portfolio-gallery-arrow-left {
+    left: clamp(10px, 1.6vw, 28px);
+}
+
+.portfolio-gallery .portfolio-gallery-arrow-right {
+    right: clamp(10px, 1.6vw, 28px);
+}
+
+.portfolio-gallery .portfolio-gallery-arrow svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.25;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio-gallery .portfolio-gallery-arrow:focus-visible {
+    border-color: #e8d5a5;
+    background: #e8d5a5;
+    color: #211c18;
+}
+
+/* Survol réservé à la souris : sur mobile le bouton ne reste pas « allumé » après un toucher */
+@media (hover: hover) {
+    .portfolio-gallery .portfolio-gallery-arrow:hover {
+        border-color: #e8d5a5;
+        background: #e8d5a5;
+        color: #211c18;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    }
+
+    .portfolio-gallery .portfolio-gallery-arrow-left:hover svg {
+        transform: translateX(-2px);
+    }
+
+    .portfolio-gallery .portfolio-gallery-arrow-right:hover svg {
+        transform: translateX(2px);
+    }
+}
+
+.portfolio-gallery .portfolio-gallery-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+}
+
+.portfolio-gallery .portfolio-gallery-arrow:focus-visible {
+    outline: 1px solid #e8d5a5;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .portfolio-gallery .portfolio-gallery-arrow {
+        width: 42px;
+        height: 42px;
+    }
+
+    .portfolio-gallery .portfolio-gallery-arrow svg {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+.beauty-video-button {
+    border-color: rgba(51, 41, 31, 0.45);
+    transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease;
+}
+
+.beauty-video-button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.25;
+}
+
+.beauty-video-button:hover,
+.beauty-video-button:focus-visible {
+    border-color: #33291f;
+}
