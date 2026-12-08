@@ -1805,10 +1805,12 @@ window.addEventListener('DOMContentLoaded', () => {
         startVisibleNumberCounters();
         queuePortfolioUpdate();
     }, { passive: true });
-    // Réseaux sociaux (colonne à droite) : disparaissent un à un sur les sections au fond clair,
-    // réapparaissent sur les fonds sombres.
+    // Réseaux sociaux (colonne à droite) : disparaissent un à un sur les sections au fond clair
+    // et sur la section qui suit chacune, réapparaissent sur la suivante.
     const socialsRail = document.querySelector('.hero-socials');
-    const lightSections = Array.from(document.querySelectorAll('main > section.sand-theme'));
+    const homeSections = Array.from(document.querySelectorAll('main > section'));
+    const lightSections = homeSections.filter((section, index) =>
+        section.classList.contains('sand-theme') || homeSections[index - 1]?.classList.contains('sand-theme'));
     if (socialsRail instanceof HTMLElement && lightSections.length) {
         let socialsOnLight = null;
         let socialsCheckQueued = false;
