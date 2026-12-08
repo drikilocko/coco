@@ -7514,8 +7514,21 @@ html.hero-image-unavailable .hero::before {
         outline-offset: 3px;
     }
 
+    /* Colonne des réseaux au-dessus du bouton de l'assistant (60 px), centrée sur lui */
     .home-page .hero-socials {
-        display: none;
+        right: calc(clamp(12px, 3vw, 32px) + 10px);
+        bottom: calc(clamp(16px, 3vh, 28px) + 60px + 12px);
+        gap: 8px;
+    }
+
+    .home-page .hero-social-link {
+        width: 40px;
+        height: 40px;
+    }
+
+    .home-page .hero-social-link svg {
+        width: 17px;
+        height: 17px;
     }
 
     .hero {
@@ -9701,5 +9714,12 @@ html body :is(
             opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
             filter 500ms cubic-bezier(0.22, 1, 0.36, 1),
             visibility 0s;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page .hero-socials {
+        right: 19px;
+        bottom: calc(12px + 54px + 12px);
     }
 }
