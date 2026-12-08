@@ -9515,3 +9515,52 @@ html.has-scroll-reveals .project-contact .scroll-reveal-item.is-revealed {
 .beauty-video-button:focus-visible {
     border-color: #33291f;
 }
+
+/* =====================================================================
+   Boutons de slide (< >) : la flèche reste toujours blanche,
+   au repos comme au survol / toucher. Le survol se marque par le filet doré.
+   ===================================================================== */
+html body :is(
+    .portfolio-gallery-arrow,
+    .beauty-video-button,
+    .testimonials-arrow,
+    .formats-side-arrow,
+    .formats-controls button,
+    .prestations-controls button,
+    .realisations-controls button
+),
+html body :is(
+    .portfolio-gallery-arrow,
+    .beauty-video-button,
+    .testimonials-arrow,
+    .formats-side-arrow,
+    .formats-controls button,
+    .prestations-controls button,
+    .realisations-controls button
+) :is(span, svg) {
+    color: #fff !important;
+}
+
+/* Mise en beauté (fond clair) : pastille sombre pour que la flèche blanche ressorte */
+html body .beauty-video-button {
+    border-color: rgba(51, 41, 31, 0.9);
+    background: #33291f;
+}
+
+html body .beauty-video-button:hover,
+html body .beauty-video-button:focus-visible {
+    border-color: #b39869;
+    background: #211c18;
+}
+
+/* Survol : fond sombre + filet doré au lieu du fond champagne (qui cachait la flèche blanche) */
+html body :is(
+    .portfolio-gallery .portfolio-gallery-arrow,
+    .testimonials-arrow:not(:disabled),
+    .formats-side-arrow,
+    .formats-controls button:not(:disabled),
+    #formats .formats-controls button:not(:disabled)
+):is(:hover, :focus-visible) {
+    border-color: #e8d5a5 !important;
+    background: rgba(23, 18, 14, 0.82) !important;
+}
