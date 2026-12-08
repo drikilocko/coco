@@ -114,3 +114,62 @@ window.addEventListener('DOMContentLoaded', () => {
 
     header.addEventListener('focusin', () => header.classList.remove('is-scroll-hidden'));
 });
+
+// Retour à l'accueil sans remonter en haut : l'accueil mémorise sa position quand on le quitte,
+// le bouton « Retour » revient en arrière (état conservé) ou rouvre l'accueil à la même position.
+(() => {
+    const SCROLL_KEY = 'coco-home-scroll';
+    const RETURN_KEY = 'coco-home-return';
+    const isHomePath = path => /(?:^\/|\/index\.html)$/.test(path);
+
+    if (isHomePath(window.location.pathname)) {
+        const save = () => {
+            try { window.sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch { /* stockage indisponible */ }
+        };
+        window.addEventListener('pagehide', save);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+
+        let target = 0;
+        try {
+            const navigation = performance.getEntriesByType('navigation')[0];
+            if (window.sessionStorage.getItem(RETURN_KEY) || navigation?.type === 'back_forward') {
+                target = Number(window.sessionStorage.getItem(SCROLL_KEY)) || 0;
+            }
+            window.sessionStorage.removeItem(RETURN_KEY);
+        } catch { /* stockage indisponible */ }
+        if (target <= 0) return;
+
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        const restore = () => {
+            if (window.cocoLenis?.scrollTo) window.cocoLenis.scrollTo(target, { immediate: true, force: true });
+            else window.scrollTo({ top: target, behavior: 'instant' });
+        };
+        const started = performance.now();
+        const waitForPage = () => {
+            const ready = document.documentElement.classList.contains('page-preloader-done') || !document.querySelector('.page-preloader');
+            if (ready || performance.now() - started > 8000) {
+                restore();
+                window.setTimeout(restore, 200); // après les derniers calculs de mise en page
+                return;
+            }
+            window.requestAnimationFrame(waitForPage);
+        };
+        waitForPage();
+        return;
+    }
+
+    document.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest('a.page-back') : null;
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        try { window.sessionStorage.setItem(RETURN_KEY, '1'); } catch { /* stockage indisponible */ }
+        let fromHome = false;
+        try {
+            const referrer = document.referrer ? new URL(document.referrer) : null;
+            fromHome = !!referrer && referrer.origin === window.location.origin && isHomePath(referrer.pathname);
+        } catch { /* référent illisible */ }
+        if (fromHome && window.history.length > 1) {
+            event.preventDefault();
+            window.history.back();
+        }
+    });
+})();

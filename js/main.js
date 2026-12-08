@@ -272,6 +272,7 @@ window.addEventListener('DOMContentLoaded', () => {
             wheelMultiplier: 1
         });
         lenisInstance.on('scroll', () => handleScrollUpdate());
+        window.cocoLenis = lenisInstance; // utilisé par site-header.js (retour à l'accueil à la même position)
     }
 
     // Pavé tactile au-dessus des carrousels horizontaux : SEUL un geste nettement gauche/droite
@@ -478,6 +479,7 @@ window.addEventListener('DOMContentLoaded', () => {
             '.realisation-card',
             '.personalities-heading',
             '.trust-callout',
+            '.hero-feature-card',
             '.prestations-heading',
             '.prestation-card',
             '.portfolio-heading',
@@ -1751,8 +1753,26 @@ window.addEventListener('DOMContentLoaded', () => {
         heroOverlayOpacity = nextOpacity;
         heroSection.style.setProperty('--hero-overlay-opacity', String(nextOpacity));
     };
+    // Grand écran : les cartes 01 / 02 sont ancrées en bas de la section (1,5 cm).
+    // La hauteur de la section = textes + espace + cartes + 1,5 cm : ni chevauchement, ni vide en bas.
+    const heroContentBlock = heroSection instanceof HTMLElement ? heroSection.querySelector('.hero-content') : null;
+    const heroFeatureCards = heroSection instanceof HTMLElement ? Array.from(heroSection.querySelectorAll('.hero-feature-card')) : [];
+    const fitHeroFeatureCards = () => {
+        if (!(heroSection instanceof HTMLElement) || !heroContentBlock || !heroFeatureCards.length) return;
+        heroSection.style.minHeight = '';
+        if (!window.matchMedia('(min-width: 801px)').matches) return;
+        const heroTop = heroSection.getBoundingClientRect().top;
+        const textBottom = heroContentBlock.getBoundingClientRect().bottom - heroTop;
+        // Les cartes sont ancrées par le bas : leur hauteur cumulée depuis le bas ne dépend pas de la section.
+        const cardsSpan = heroSection.offsetHeight
+            - Math.min(...heroFeatureCards.map(card => card.offsetTop));
+        const gap = Math.min(96, Math.max(48, window.innerHeight * 0.07));
+        const needed = Math.ceil(textBottom + gap + cardsSpan);
+        heroSection.style.minHeight = `${Math.max(window.innerHeight, needed)}px`;
+    };
     const measureHeroScrollRange = () => {
         if (!(heroSection instanceof HTMLElement)) return;
+        fitHeroFeatureCards();
         heroOffsetTop = heroSection.offsetTop;
         heroHeight = heroSection.offsetHeight;
         heroScrollDistance = Math.max(1, heroHeight - window.innerHeight);
@@ -1771,6 +1791,7 @@ window.addEventListener('DOMContentLoaded', () => {
     handleScrollUpdate = queueHeroOverlayUpdate;
 
     measureHeroScrollRange();
+    document.fonts?.ready.then(() => { measureHeroScrollRange(); updateHeroOverlay(); });
     updateHeroOverlay();
     updateTrustCopyReveal();
     startVisibleNumberCounters();
@@ -1784,6 +1805,39 @@ window.addEventListener('DOMContentLoaded', () => {
         startVisibleNumberCounters();
         queuePortfolioUpdate();
     }, { passive: true });
+    // Réseaux sociaux (colonne à droite) : disparaissent un à un sur les sections au fond clair,
+    // réapparaissent sur les fonds sombres.
+    const socialsRail = document.querySelector('.hero-socials');
+    const lightSections = Array.from(document.querySelectorAll('main > section.sand-theme'));
+    if (socialsRail instanceof HTMLElement && lightSections.length) {
+        let socialsOnLight = null;
+        let socialsCheckQueued = false;
+        const checkSocialsBackground = () => {
+            socialsCheckQueued = false;
+            const rail = socialsRail.getBoundingClientRect();
+            if (!rail.height) return;
+            const y = rail.top + rail.height / 2;
+            const onLight = lightSections.some(section => {
+                const box = section.getBoundingClientRect();
+                return box.top <= y && box.bottom >= y;
+            });
+            if (onLight === socialsOnLight) return;
+            socialsOnLight = onLight;
+            socialsRail.classList.toggle('is-on-light', onLight);
+        };
+        const queueSocialsCheck = () => {
+            if (socialsCheckQueued) return;
+            socialsCheckQueued = true;
+            window.requestAnimationFrame(checkSocialsBackground);
+        };
+        window.addEventListener('scroll', queueSocialsCheck, { passive: true });
+        window.addEventListener('resize', queueSocialsCheck, { passive: true });
+        checkSocialsBackground();
+        // Après l'apparition d'ouverture, les icônes passent aux transitions d'entrée / sortie.
+        const markSocialsReady = () => socialsRail.classList.add('is-ready');
+        socialsRail.querySelector('.hero-social-tiktok')?.addEventListener('animationend', markSocialsReady, { once: true });
+        window.setTimeout(markSocialsReady, 6500);
+    }
     portfolioFilmstrip?.addEventListener('scroll', queuePortfolioUpdate, { passive: true });
     portfolioGalleryArrows.forEach(arrow => {
         arrow.addEventListener('click', () => {

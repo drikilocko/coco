@@ -237,8 +237,8 @@ main {
 
 @media (min-width: 801px) {
     .hero {
-        min-height: 270vh;
-        min-height: 270svh;
+        min-height: 200vh;
+        min-height: 200svh;
     }
 
     /* L'image démarre aux voilages et aux lustres (le haut du plafond reste hors cadre) */
@@ -270,7 +270,7 @@ main {
     position: absolute;
     z-index: 2;
     width: clamp(250px, 24vw, 340px);
-    aspect-ratio: 0.74;
+    aspect-ratio: 0.82;
     padding: clamp(22px, 2.2vw, 32px);
     display: flex;
     flex-direction: column;
@@ -279,14 +279,16 @@ main {
     color: #33291f;
 }
 
+/* Ancrées en bas de la section (1,5 cm), la 02 plus basse que la 01, toujours sous les textes
+   (js/main.js allonge la section si l'écran est trop bas). */
 .hero-feature-card-one {
-    top: 46%;
+    bottom: calc(1.5cm + clamp(64px, 9vh, 120px));
     left: clamp(24px, 2.6vw, 38px);
 }
 
 .hero-feature-card-two {
     right: clamp(24px, 2.6vw, 38px);
-    bottom: 18%;
+    bottom: 1.5cm;
 }
 
 .hero-feature-kicker {
@@ -1009,6 +1011,34 @@ html.js.page-preloader-done .hero-contact.is-revealing::before {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Sur les sections au fond clair (sable) : les icônes sortent une à une vers la droite,
+   puis reviennent une à une sur les fonds sombres (js/main.js → .is-on-light). */
+.hero-socials.is-ready .hero-social-link {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition:
+        opacity 340ms ease var(--social-delay, 0ms),
+        transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--social-delay, 0ms),
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.hero-socials.is-ready .hero-social-instagram { --social-delay: 0ms; }
+.hero-socials.is-ready .hero-social-facebook { --social-delay: 90ms; }
+.hero-socials.is-ready .hero-social-tiktok { --social-delay: 180ms; }
+
+.hero-socials.is-ready.is-on-light {
+    pointer-events: none;
+}
+
+.hero-socials.is-ready.is-on-light .hero-social-link {
+    opacity: 0;
+    transform: translateX(22px) scale(0.82);
+    pointer-events: none;
 }
 
 .logo-marquee {
