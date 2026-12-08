@@ -18,9 +18,7 @@ window.addEventListener('DOMContentLoaded', () => {
         '.event-planner-cta > :not(img)',
         '.event-planner-mosaic figure',
         '.event-planner-backstage-grid figure',
-        '.event-planner-gallery-grid figure',
-        // Toutes les pages
-        '.site-footer > *'
+        '.event-planner-gallery-grid figure'
     ];
     const targets = Array.from(document.querySelectorAll(selectors.join(', ')));
     if (!targets.length) return;

@@ -491,8 +491,7 @@ window.addEventListener('DOMContentLoaded', () => {
             '.beauty-step',
             '.numbers-eyebrow',
             '.number-item',
-            '.project-contact-layout',
-            '.site-footer > *'
+            '.project-contact-layout'
         ].join(', ')));
         const revealIndexes = new Map();
         revealTargets.forEach(target => {
@@ -1486,6 +1485,59 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    /* Mobile : au défilement, les photos apparaissent une à une (la ligne la plus
+       proche du centre de l'écran est mise en valeur). Un toucher fige la
+       personnalité choisie jusqu'à ce que l'utilisateur fasse à nouveau défiler. */
+    const personalityMobileQuery = window.matchMedia('(max-width: 600px)');
+    const personalityList = personalityRows[0]?.closest('.personalities-list') || null;
+    let personalityManualScrollY = null;
+    let personalityScrollFrame = 0;
+
+    const updatePersonalityOnScroll = () => {
+        personalityScrollFrame = 0;
+        if (!personalityMobileQuery.matches || !personalityList) return;
+        if (personalityManualScrollY !== null) {
+            if (Math.abs(window.scrollY - personalityManualScrollY) < 60) return;
+            personalityManualScrollY = null;
+        }
+        const viewportHeight = window.innerHeight;
+        const listBounds = personalityList.getBoundingClientRect();
+        if (listBounds.bottom < viewportHeight * 0.2 || listBounds.top > viewportHeight * 0.85) {
+            if (personalityRows.some(row => row.classList.contains('is-active'))) {
+                personalityRows.forEach(row => {
+                    row.classList.remove('is-active');
+                    row.setAttribute('aria-expanded', 'false');
+                });
+            }
+            return;
+        }
+        // Ligne de mire un peu sous le centre : la photo flotte au-dessus de la ligne active
+        const focusLine = viewportHeight * 0.6;
+        let closestRow = null;
+        let closestDistance = Infinity;
+        personalityRows.forEach(row => {
+            const bounds = row.getBoundingClientRect();
+            const distance = Math.abs(bounds.top + bounds.height / 2 - focusLine);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closestRow = row;
+            }
+        });
+        if (closestRow && !closestRow.classList.contains('is-active')) {
+            activatePersonalityRow(closestRow);
+        }
+    };
+
+    if (personalityList) {
+        const requestPersonalityUpdate = () => {
+            if (!personalityScrollFrame) {
+                personalityScrollFrame = requestAnimationFrame(updatePersonalityOnScroll);
+            }
+        };
+        window.addEventListener('scroll', requestPersonalityUpdate, { passive: true });
+        window.addEventListener('resize', requestPersonalityUpdate, { passive: true });
+    }
+
     personalityRows.forEach(row => {
         row.addEventListener('pointerenter', event => {
             if (event.pointerType !== 'touch') activatePersonalityRow(row);
@@ -1507,6 +1559,7 @@ window.addEventListener('DOMContentLoaded', () => {
         row.addEventListener('click', event => {
             if (event.target instanceof Element && event.target.closest('a, button')) return;
             activatePersonalityRow(row);
+            personalityManualScrollY = window.scrollY;
         });
         row.addEventListener('keydown', event => {
             if (event.key !== 'Enter' && event.key !== ' ') return;

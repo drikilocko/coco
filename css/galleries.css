@@ -1100,3 +1100,8 @@ body.gallery-page.gallery-page-beauty::before {
         opacity: 0.55;
     }
 }
+
+/* Titres : Cormorant Garamond avec un espacement naturel des lettres (sans resserrement) */
+html body :is(h1, h2):not(.site-footer-signature):not(#hero-title) {
+    letter-spacing: normal !important;
+}
