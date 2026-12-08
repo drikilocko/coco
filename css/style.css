@@ -79,6 +79,10 @@ body.mobile-menu-open .site-music {
     display: grid;
 }
 
+.preloader-skip .page-preloader {
+    display: none !important;
+}
+
 .page-preloader.is-exiting {
     transform: translateY(-100%);
 }
@@ -9721,5 +9725,31 @@ html body :is(
     .home-page .hero-socials {
         right: 19px;
         bottom: calc(12px + 54px + 12px);
+    }
+}
+
+/* Grand écran : les 9 réalisations en grille régulière de 3 × 3 */
+@media (min-width: 801px) {
+    .realisations-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(12px, 1.2vw, 20px);
+    }
+
+    .realisation-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+        margin-top: 0;
+        align-self: stretch;
+        grid-template-rows: auto 1fr;
+    }
+
+    .realisation-card figcaption {
+        align-content: start;
+    }
+
+    .realisation-card img,
+    .realisation-card:nth-child(even) img {
+        aspect-ratio: 4 / 5;
+        object-position: center 30%;
     }
 }

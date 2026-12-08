@@ -155,6 +155,11 @@ window.addEventListener('DOMContentLoaded', () => {
             startHeroBrandCycle();
         };
 
+        // Déjà vu il y a moins de 24 h : pas d'animation, la page s'ouvre directement
+        if (document.documentElement.classList.contains('preloader-skip')) {
+            window.setTimeout(finishPreloader, 0);
+        } else {
+
         const exitPreloader = () => {
             pagePreloader.classList.add('is-exiting');
             const onExit = event => {
@@ -257,7 +262,11 @@ window.addEventListener('DOMContentLoaded', () => {
             new Promise(resolve => window.setTimeout(resolve, prefersReducedMotion ? 20 : Math.max(0, 1050 - performance.now()))),
             waitForHeroImage(),
             waitForDirectionImage()
-        ]).then(([, heroImageLoaded]) => revealBrand(heroImageLoaded));
+        ]).then(([, heroImageLoaded]) => {
+            try { localStorage.setItem('coco-preloader-at', String(Date.now())); } catch (error) {}
+            revealBrand(heroImageLoaded);
+        });
+        }
     }
 
     let handleScrollUpdate = () => {};

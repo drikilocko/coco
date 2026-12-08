@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=whatsapp-v1">
+    <link rel="stylesheet" href="css/style.css?v=preloader-24h-v1">
     <link rel="stylesheet" href="css/galleries.css?v=titles-spacing-v1">
     <link rel="stylesheet" href="css/footer.css?v=ambroise-v2">
     <link rel="stylesheet" href="css/site-header.css?v=page-back-v2">
@@ -32,7 +32,13 @@
             console.error('Impossible de préparer la transition de navigation :', error);
         }
     </script>
-    <script>document.documentElement.classList.add('js', 'page-preloading');</script>
+    <script>(function () {
+        // Le préloader « Bienvenue » ne s'affiche qu'une fois toutes les 24 h
+        var seen = 0;
+        try { seen = Number(localStorage.getItem('coco-preloader-at')) || 0; } catch (e) {}
+        var skip = seen > 0 && Date.now() - seen < 24 * 60 * 60 * 1000;
+        document.documentElement.classList.add('js', skip ? 'preloader-skip' : 'page-preloading');
+    })();</script>
     <script src="js/rose-snow.js?v=lazy-network-v1" defer></script>
 </head>
 <body class="home-page">
@@ -684,10 +690,34 @@
                         <button class="home-detail-link" type="button" data-detail-title="Douceur Gourmande &amp; Candy Cart" data-detail-description="Charrette à friandises habillée d’une cascade de ballons pastel et parasols suspendus pour une ambiance enfantine festive et raffinée. Signature : Rose Poudré &amp; Friandises." data-detail-image="asset/realisations/realisation-06.webp">Lire plus</button>
                     </figcaption>
                 </figure>
+                <figure class="realisation-card">
+                    <img src="asset/realisations/realisation-07.jpg" alt="Composition florale suspendue avec roses terracotta et rotin pour mariage" loading="lazy" decoding="async">
+                    <figcaption>
+                        <span>07 / Art Floral &amp; Bohème Chic</span><strong>Suspension Florale &amp; Nuances Terracotta</strong>
+                        <p>Terracotta &amp; Rotin Tressé</p>
+                        <button class="home-detail-link" type="button" data-detail-title="Suspension Florale &amp; Nuances Terracotta" data-detail-description="Une structure florale suspendue spectaculaire combinant panier tressé, roses terracotta, fleurs de champ et feuillages d’eucalyptus. Signature : Terracotta &amp; Rotin Tressé." data-detail-image="asset/realisations/realisation-07.jpg">Lire plus</button>
+                    </figcaption>
+                </figure>
+                <figure class="realisation-card">
+                    <img src="asset/realisations/realisation-08.jpg" alt="Table de banquet en extérieur sous des palmiers avec décoration neutre" loading="lazy" decoding="async">
+                    <figcaption>
+                        <span>08 / Événements en Extérieur &amp; Banquets</span><strong>Banquet Extérieur &amp; Touche Tropicale</strong>
+                        <p>Raphia &amp; Verrerie Ciselée</p>
+                        <button class="home-detail-link" type="button" data-detail-title="Banquet Extérieur &amp; Touche Tropicale" data-detail-description="Une longue table dressée sous la frondaison des palmiers, habillée de sous-plats en raphia et de verrerie ciselée pour un déjeuner d’exception au grand air. Signature : Raphia &amp; Verrerie Ciselée." data-detail-image="asset/realisations/realisation-08.jpg">Lire plus</button>
+                    </figcaption>
+                </figure>
+                <figure class="realisation-card">
+                    <img src="asset/realisations/realisation-09.jpg" alt="Centre de table floral haut avec roses blanches et couverts dorés" loading="lazy" decoding="async">
+                    <figcaption>
+                        <span>09 / Art de la Table &amp; Détails</span><strong>Précision des Détails &amp; Art de la Table</strong>
+                        <p>Bleu Nuit &amp; Or</p>
+                        <button class="home-detail-link" type="button" data-detail-title="Précision des Détails &amp; Art de la Table" data-detail-description="Compositions florales en hauteur sur structures géométriques, accompagnées d’un serviettage bleu nuit et d’une couverterie dorée sur table laquée blanche. Signature : Bleu Nuit &amp; Or." data-detail-image="asset/realisations/realisation-09.jpg">Lire plus</button>
+                    </figcaption>
+                </figure>
             </div>
             <div class="realisations-controls" role="group" aria-label="Navigation des réalisations">
                 <button class="realisations-control-prev" type="button" aria-label="Réalisation précédente" aria-controls="realisations-grid" disabled><span aria-hidden="true"><svg class="ui-icon ui-icon-arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
-                <span class="realisations-count" aria-live="polite">01 / 06</span>
+                <span class="realisations-count" aria-live="polite">01 / 09</span>
                 <button class="realisations-control-next" type="button" aria-label="Réalisation suivante" aria-controls="realisations-grid"><span aria-hidden="true"><svg class="ui-icon ui-icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
             </div>
         </section>
@@ -1227,7 +1257,7 @@
     <script src="js/beauty-videos.js?v=beauty-gallery-v2" defer></script>
     <script src="js/detail-content.js?v=detail-content-v3" defer></script>
     <script src="js/chatbot.js?v=chat-all-pages-v1" defer></script>
-    <script src="js/main.js?v=socials-light-v2" defer></script>
+    <script src="js/main.js?v=preloader-24h-v1" defer></script>
     <script src="js/text-roll.js?v=text-roll-v5" defer></script>
     <script src="js/nav-transition.js?v=nav-transition-v3" defer></script>
 </body>
