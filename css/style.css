@@ -965,7 +965,7 @@ html.js.page-preloader-done .hero-contact.is-revealing::before {
     animation-delay: 4.65s !important;
 }
 
-.hero-social-facebook {
+.hero-social-whatsapp {
     animation-delay: 4.82s !important;
 }
 
@@ -995,7 +995,7 @@ html.js.page-preloader-done .hero-contact.is-revealing::before {
     stroke-width: 1.7;
 }
 
-.hero-social-facebook svg,
+.hero-social-whatsapp svg,
 .hero-social-tiktok svg {
     fill: currentColor;
     stroke: none;
@@ -1028,7 +1028,7 @@ html.js.page-preloader-done .hero-contact.is-revealing::before {
 }
 
 .hero-socials.is-ready .hero-social-instagram { --social-delay: 0ms; }
-.hero-socials.is-ready .hero-social-facebook { --social-delay: 90ms; }
+.hero-socials.is-ready .hero-social-whatsapp { --social-delay: 90ms; }
 .hero-socials.is-ready .hero-social-tiktok { --social-delay: 180ms; }
 
 .hero-socials.is-ready.is-on-light {
