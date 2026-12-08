@@ -9340,3 +9340,67 @@ html body main > section.sand-theme#portfolio .portfolio-more-cta a.portfolio-mo
 html body main > section.sand-theme#portfolio .portfolio-more-cta a.portfolio-more-button span {
     color: #fffaf2 !important;
 }
+
+/* =====================================================================
+   Mise en beauté : contrôles vidéo natifs du navigateur
+   ===================================================================== */
+.beauty-video-slide.is-active video {
+    pointer-events: auto;
+}
+
+.beauty-video-overlay-controls {
+    display: none !important;
+}
+
+/* =====================================================================
+   Fonds photo fixes sur mobile (iPhone surtout) : le calque garde la hauteur
+   du grand viewport (barre d'adresse repliée). Il ne se redimensionne plus
+   quand la barre de Safari apparaît / disparaît, donc la photo ne s'étire
+   plus et ne « saute » plus pendant le défilement.
+   ===================================================================== */
+@media (hover: none) and (pointer: coarse) {
+    html body main > :is(
+        section.testimonials-section, section.formats-section, section.personalities-section,
+        section.numbers-section, section.logo-marquee-before-formats, section.project-contact
+    )::before {
+        inset: 0 0 auto;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+    }
+}
+
+/* =====================================================================
+   « Parlons de votre projet » : apparition élégante et fluide
+   (sans flou, qui saccade sur les grands blocs)
+   ===================================================================== */
+html.has-scroll-reveals .project-contact .scroll-reveal-item {
+    filter: none;
+    translate: 0 32px;
+    transition:
+        opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-reveal-delay, 0ms),
+        translate 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-reveal-delay, 0ms);
+    will-change: opacity, translate;
+}
+
+html.has-scroll-reveals .project-contact .scroll-reveal-item.is-revealed {
+    translate: 0 0;
+    will-change: auto;
+}
+
+/* Personnalités : la photo apparaît en fondu de 0,1 s */
+.personality-row .personality-image {
+    transition:
+        opacity 100ms ease,
+        transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 100ms;
+}
+
+.personality-row.is-active .personality-image {
+    transition:
+        opacity 100ms ease,
+        transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s;
+}

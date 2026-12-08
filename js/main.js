@@ -491,7 +491,8 @@ window.addEventListener('DOMContentLoaded', () => {
             '.beauty-step',
             '.numbers-eyebrow',
             '.number-item',
-            '.project-contact-layout'
+            '.project-contact-intro',
+            '.project-contact-form'
         ].join(', ')));
         const revealIndexes = new Map();
         revealTargets.forEach(target => {
@@ -1213,8 +1214,6 @@ window.addEventListener('DOMContentLoaded', () => {
         const videoCurrent = beautyVideoShowcase.querySelector('.beauty-video-current');
         const previousVideoButton = beautyVideoShowcase.querySelector('.beauty-video-button.prev');
         const nextVideoButton = beautyVideoShowcase.querySelector('.beauty-video-button.next');
-        const soundButton = beautyVideoShowcase.querySelector('.beauty-video-sound');
-        const playButton = beautyVideoShowcase.querySelector('.beauty-video-play');
         const videoTrack = beautyVideoShowcase.querySelector('.beauty-video-track');
         const slidesHaveVideoSources = videoSlides.every(slide => {
             const video = slide.querySelector('video');
@@ -1232,32 +1231,12 @@ window.addEventListener('DOMContentLoaded', () => {
             !(videoCurrent instanceof HTMLElement) ||
             !(previousVideoButton instanceof HTMLButtonElement) ||
             !(nextVideoButton instanceof HTMLButtonElement) ||
-            !(soundButton instanceof HTMLButtonElement) ||
-            !(playButton instanceof HTMLButtonElement) ||
             !(videoTrack instanceof HTMLElement)
         ) {
             console.error('Impossible de configurer le carrousel vidéo beauté : éléments ou sources introuvables.');
         } else {
             let activeVideoIndex = 0;
             let isVideoShowcaseVisible = false;
-            let soundEnabled = false;
-            // Pas de lecture automatique : la vidéo démarre uniquement sur action de l’utilisateur.
-            let isVideoPausedByUser = true;
-
-            const updateSoundButton = () => {
-                soundButton.setAttribute('aria-pressed', String(soundEnabled));
-                soundButton.setAttribute('aria-label', soundEnabled ? 'Couper le son' : 'Activer le son');
-            };
-
-            const updatePlayButton = () => {
-                const activeVideo = getActiveVideo();
-                const hasActiveVideo = activeVideo instanceof HTMLVideoElement;
-                playButton.hidden = !hasActiveVideo;
-                soundButton.hidden = !hasActiveVideo;
-                const isPaused = !hasActiveVideo || isVideoPausedByUser || activeVideo.paused;
-                playButton.setAttribute('aria-pressed', String(isPaused));
-                playButton.setAttribute('aria-label', isPaused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
-            };
 
             const getActiveVideo = () => showcaseSlides[activeVideoIndex]?.querySelector('video');
 
@@ -1283,7 +1262,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 const previousIndex = activeVideoIndex === 0 ? videoSlides.length - 1 : activeVideoIndex - 1;
                 const nextIndex = activeVideoIndex === showcaseSlides.length - 1 ? 0 : activeVideoIndex + 1;
                 const activeVideo = getActiveVideo();
-                if (!(activeVideo instanceof HTMLVideoElement)) soundEnabled = false;
 
                 showcaseSlides.forEach((slide, index) => {
                     const isActive = index === activeVideoIndex;
@@ -1295,8 +1273,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     const video = slide.querySelector('video');
                     if (!(video instanceof HTMLVideoElement)) return;
 
-                    if (!isActive || !isVideoShowcaseVisible) {
-                        video.muted = true;
+                    if (!isActive) {
                         video.pause();
                         if (video.hasAttribute('src')) {
                             video.removeAttribute('src');
@@ -1305,34 +1282,20 @@ window.addEventListener('DOMContentLoaded', () => {
                         return;
                     }
 
-                    video.muted = !soundEnabled;
-                    if (isVideoPausedByUser) {
-                        // En pause : on garde l’affiche, aucun téléchargement de la vidéo.
+                    // Vidéo active : contrôles natifs du navigateur. Avec preload="none",
+                    // seule l'affiche est affichée tant que l'utilisateur n'appuie pas sur lecture.
+                    if (!isVideoShowcaseVisible) {
                         video.pause();
                         return;
                     }
-
-                    if (!video.getAttribute('src')) {
-                        if (!video.dataset.src) {
-                            console.error('Aucune source définie pour une vidéo de la galerie beauté.');
-                            return;
-                        }
-                        video.preload = window.cocoNetwork?.isSlow() ? 'metadata' : 'auto';
+                    if (!video.getAttribute('src') && video.dataset.src) {
+                        video.preload = 'none';
                         video.src = video.dataset.src;
-                        video.load();
                     }
-
-                    video.play().catch(error => {
-                        if (error.name !== 'AbortError') {
-                            console.error(`Impossible de lire la vidéo de la galerie beauté : ${video.dataset.src}`, error);
-                        }
-                    });
                 });
 
                 videoCurrent.textContent = String(activeVideoIndex + 1);
                 videoTrack.classList.toggle('is-cta-active', !(activeVideo instanceof HTMLVideoElement));
-                updateSoundButton();
-                updatePlayButton();
                 updateBeautyVideoDetails();
             };
 
@@ -1343,7 +1306,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 if (visible === isVideoShowcaseVisible) return;
                 isVideoShowcaseVisible = visible;
                 // Quitter la section met la vidéo en pause : elle ne reprend pas toute seule au retour.
-                if (!visible) isVideoPausedByUser = true;
                 updateVideoShowcase();
             };
 
@@ -1354,49 +1316,11 @@ window.addEventListener('DOMContentLoaded', () => {
                     activeVideoIndex = activeVideoIndex === 0 ? videoSlides.length - 1 : activeVideoIndex - 1;
                 }
                 // Changer de vidéo ne relance pas la lecture automatiquement.
-                isVideoPausedByUser = true;
                 updateVideoShowcase();
             };
 
-            videoSlides.forEach(slide => {
-                const video = slide.querySelector('video');
-                if (!(video instanceof HTMLVideoElement)) return;
-                video.addEventListener('play', () => {
-                    if (getActiveVideo() !== video) return;
-                    isVideoPausedByUser = false;
-                    updatePlayButton();
-                });
-                video.addEventListener('pause', () => {
-                    if (getActiveVideo() === video) updatePlayButton();
-                });
-            });
-
             previousVideoButton.addEventListener('click', () => moveToVideo(-1));
             nextVideoButton.addEventListener('click', () => moveToVideo(1));
-            soundButton.addEventListener('click', () => {
-                const activeVideo = getActiveVideo();
-                if (!(activeVideo instanceof HTMLVideoElement)) return;
-                soundEnabled = !soundEnabled;
-                activeVideo.muted = !soundEnabled;
-                if (soundEnabled) {
-                    activeVideo.volume = 1;
-                    activeVideo.play().catch(error => {
-                        if (error.name === 'NotAllowedError') {
-                            soundEnabled = false;
-                            activeVideo.muted = true;
-                            updateVideoShowcase();
-                        } else if (error.name !== 'AbortError') {
-                            console.error('Impossible d’activer le son de la vidéo beauté.', error);
-                        }
-                    });
-                }
-                updateVideoShowcase();
-            });
-            playButton.addEventListener('click', () => {
-                if (!(getActiveVideo() instanceof HTMLVideoElement)) return;
-                isVideoPausedByUser = !isVideoPausedByUser;
-                updateVideoShowcase();
-            });
             let dragStartX = null;
             let dragPointerId = null;
             let videoWheelUnlockTimer = 0;
@@ -1407,31 +1331,45 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
             };
 
+            let dragCaptured = false;
             videoTrack.addEventListener('pointerdown', event => {
                 if (event.target instanceof Element && event.target.closest('button, a')) return;
                 if (event.pointerType === 'mouse' && event.button !== 0) return;
+                // La barre de contrôles native (bas de la vidéo) reste libre pour lire, avancer, régler le son
+                if (event.target instanceof HTMLVideoElement) {
+                    const videoBounds = event.target.getBoundingClientRect();
+                    if (event.clientY > videoBounds.bottom - 64) return;
+                }
                 dragStartX = event.clientX;
                 dragPointerId = event.pointerId;
-                videoTrack.classList.add('is-dragging');
-                videoTrack.setPointerCapture(event.pointerId);
+                dragCaptured = false;
             });
             videoTrack.addEventListener('pointermove', event => {
                 if (event.pointerId !== dragPointerId || dragStartX === null) return;
                 const offset = event.clientX - dragStartX;
+                if (!dragCaptured) {
+                    if (Math.abs(offset) < 10) return;
+                    dragCaptured = true;
+                    videoTrack.classList.add('is-dragging');
+                    videoTrack.setPointerCapture(event.pointerId);
+                }
                 setVideoDragOffset(Math.max(-videoTrack.clientWidth, Math.min(videoTrack.clientWidth, offset)));
             });
             videoTrack.addEventListener('pointerup', event => {
                 if (event.pointerId !== dragPointerId || dragStartX === null) return;
                 const dragDistance = event.clientX - dragStartX;
+                const wasDragged = dragCaptured;
                 dragStartX = null;
                 dragPointerId = null;
+                dragCaptured = false;
                 videoTrack.classList.remove('is-dragging');
-                if (Math.abs(dragDistance) > 50) moveToVideo(dragDistance < 0 ? 1 : -1);
+                if (wasDragged && Math.abs(dragDistance) > 50) moveToVideo(dragDistance < 0 ? 1 : -1);
                 setVideoDragOffset(0);
             });
             const cancelVideoDrag = () => {
                 dragStartX = null;
                 dragPointerId = null;
+                dragCaptured = false;
                 videoTrack.classList.remove('is-dragging');
                 setVideoDragOffset(0);
             };
