@@ -1331,50 +1331,115 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
             };
 
-            let dragCaptured = false;
-            videoTrack.addEventListener('pointerdown', event => {
-                if (event.target instanceof Element && event.target.closest('button, a')) return;
-                if (event.pointerType === 'mouse' && event.button !== 0) return;
-                // La barre de contrôles native (bas de la vidéo) reste libre pour lire, avancer, régler le son
-                if (event.target instanceof HTMLVideoElement) {
-                    const videoBounds = event.target.getBoundingClientRect();
-                    if (event.clientY > videoBounds.bottom - 64) return;
-                }
-                dragStartX = event.clientX;
-                dragPointerId = event.pointerId;
-                dragCaptured = false;
-            });
-            videoTrack.addEventListener('pointermove', event => {
-                if (event.pointerId !== dragPointerId || dragStartX === null) return;
-                const offset = event.clientX - dragStartX;
-                if (!dragCaptured) {
-                    if (Math.abs(offset) < 10) return;
-                    dragCaptured = true;
+            /* Glisser pour changer de vidéo. Les contrôles natifs de la vidéo active
+               interceptent les gestes : on écoute donc en phase de capture (avant eux).
+               Doigt : événements tactiles ; souris : événements pointeur. */
+            let dragStartY = 0;
+            let dragActive = false;
+            let suppressNextClick = false;
+            const isOnNativeControlBar = (target, clientY) => {
+                if (!(target instanceof HTMLVideoElement)) return false;
+                return clientY > target.getBoundingClientRect().bottom - 56;
+            };
+            const startVideoDrag = (target, clientX, clientY) => {
+                if (target instanceof Element && target.closest('button')) return false;
+                if (isOnNativeControlBar(target, clientY)) return false;
+                dragStartX = clientX;
+                dragStartY = clientY;
+                dragActive = false;
+                return true;
+            };
+            // Renvoie true dès que le geste est reconnu comme un glissement horizontal
+            const moveVideoDrag = (clientX, clientY) => {
+                if (dragStartX === null) return false;
+                const offsetX = clientX - dragStartX;
+                if (!dragActive) {
+                    const offsetY = clientY - dragStartY;
+                    if (Math.abs(offsetX) < 10 && Math.abs(offsetY) < 10) return false;
+                    if (Math.abs(offsetY) > Math.abs(offsetX)) {
+                        // Geste vertical : on laisse la page défiler
+                        dragStartX = null;
+                        return false;
+                    }
+                    dragActive = true;
                     videoTrack.classList.add('is-dragging');
-                    videoTrack.setPointerCapture(event.pointerId);
                 }
-                setVideoDragOffset(Math.max(-videoTrack.clientWidth, Math.min(videoTrack.clientWidth, offset)));
-            });
-            videoTrack.addEventListener('pointerup', event => {
-                if (event.pointerId !== dragPointerId || dragStartX === null) return;
-                const dragDistance = event.clientX - dragStartX;
-                const wasDragged = dragCaptured;
-                dragStartX = null;
-                dragPointerId = null;
-                dragCaptured = false;
-                videoTrack.classList.remove('is-dragging');
-                if (wasDragged && Math.abs(dragDistance) > 50) moveToVideo(dragDistance < 0 ? 1 : -1);
-                setVideoDragOffset(0);
-            });
+                setVideoDragOffset(Math.max(-videoTrack.clientWidth, Math.min(videoTrack.clientWidth, offsetX)));
+                return true;
+            };
+            const endVideoDrag = clientX => {
+                if (dragStartX === null) return;
+                const dragDistance = clientX - dragStartX;
+                const wasDragged = dragActive;
+                cancelVideoDrag();
+                if (!wasDragged) return;
+                // Le relâchement ne doit pas lancer / mettre en pause la vidéo
+                suppressNextClick = true;
+                window.setTimeout(() => { suppressNextClick = false; }, 400);
+                if (Math.abs(dragDistance) > 50) moveToVideo(dragDistance < 0 ? 1 : -1);
+            };
             const cancelVideoDrag = () => {
                 dragStartX = null;
                 dragPointerId = null;
-                dragCaptured = false;
+                dragActive = false;
                 videoTrack.classList.remove('is-dragging');
                 setVideoDragOffset(0);
             };
-            videoTrack.addEventListener('pointercancel', cancelVideoDrag);
-            videoTrack.addEventListener('lostpointercapture', cancelVideoDrag);
+
+            // Doigt
+            videoTrack.addEventListener('touchstart', event => {
+                if (event.touches.length !== 1) {
+                    cancelVideoDrag();
+                    return;
+                }
+                const touch = event.touches[0];
+                startVideoDrag(event.target, touch.clientX, touch.clientY);
+            }, { capture: true, passive: true });
+            videoTrack.addEventListener('touchmove', event => {
+                const touch = event.touches[0];
+                if (!touch) return;
+                if (moveVideoDrag(touch.clientX, touch.clientY) && event.cancelable) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, { capture: true, passive: false });
+            videoTrack.addEventListener('touchend', event => {
+                const touch = event.changedTouches[0];
+                if (dragActive && event.cancelable) event.preventDefault();
+                if (touch) endVideoDrag(touch.clientX);
+            }, { capture: true, passive: false });
+            videoTrack.addEventListener('touchcancel', cancelVideoDrag, { capture: true });
+
+            // Souris / stylet
+            videoTrack.addEventListener('pointerdown', event => {
+                if (event.pointerType === 'touch') return;
+                if (event.pointerType === 'mouse' && event.button !== 0) return;
+                if (startVideoDrag(event.target, event.clientX, event.clientY)) {
+                    dragPointerId = event.pointerId;
+                }
+            }, { capture: true });
+            videoTrack.addEventListener('pointermove', event => {
+                if (event.pointerType === 'touch' || event.pointerId !== dragPointerId) return;
+                const wasActive = dragActive;
+                if (moveVideoDrag(event.clientX, event.clientY) && !wasActive) {
+                    videoTrack.setPointerCapture(event.pointerId);
+                }
+            }, { capture: true });
+            videoTrack.addEventListener('pointerup', event => {
+                if (event.pointerType === 'touch' || event.pointerId !== dragPointerId) return;
+                endVideoDrag(event.clientX);
+            }, { capture: true });
+            videoTrack.addEventListener('pointercancel', event => {
+                if (event.pointerType !== 'touch') cancelVideoDrag();
+            }, { capture: true });
+            videoTrack.addEventListener('click', event => {
+                if (!suppressNextClick) return;
+                suppressNextClick = false;
+                event.preventDefault();
+                event.stopPropagation();
+            }, { capture: true });
+            // Empêche le glisser-déposer natif de l'image / vidéo à la souris
+            videoTrack.addEventListener('dragstart', event => event.preventDefault());
             videoTrack.addEventListener('wheel', event => {
                 const horizontalDelta = event.shiftKey ? event.deltaY : event.deltaX;
                 if (
