@@ -868,17 +868,32 @@ html.has-scroll-reveals .scroll-reveal-item.is-revealed {
 
 /* =====================================================================
    Bouton « Retour » (pages intérieures uniquement, jamais sur l'accueil)
-   Flèche fine + libellé en capitales espacées ; au survol la flèche
-   s'écarte et un filet doré se dessine sous le mot.
+   Pilule ivoire fixe sous l'en-tête ; un filet doré fait le tour du
+   contour en continu (« serpent »), plus vif au survol.
    ===================================================================== */
+@property --page-back-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
 .page-back {
-    position: relative;
-    z-index: 3;
+    position: fixed;
+    top: calc(58px + clamp(14px, 2vw, 24px));
+    left: clamp(16px, 4vw, 56px);
+    z-index: 15;
     display: inline-flex;
-    margin: 0 0 clamp(22px, 3vw, 36px);
-    padding: 8px 0;
+    height: 48px;
+    margin: 0;
+    padding: 0 22px 0 6px;
     align-items: center;
     gap: 12px;
+    border-radius: 999px;
+    background: rgba(251, 248, 242, 0.9);
+    box-shadow:
+        0 14px 34px rgba(41, 35, 29, 0.16),
+        0 2px 6px rgba(41, 35, 29, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     color: #29231d;
     font-size: 11px;
     font-weight: 600;
@@ -886,21 +901,70 @@ html.has-scroll-reveals .scroll-reveal-item.is-revealed {
     line-height: 1;
     text-decoration: none;
     text-transform: uppercase;
-    transition: gap 420ms cubic-bezier(0.2, 0.8, 0.2, 1), color 260ms ease;
+    isolation: isolate;
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    transition:
+        transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 320ms ease,
+        gap 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Contour fixe très discret + serpent doré qui tourne autour */
+.page-back::before,
+.page-back::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.page-back::before {
+    background: rgba(179, 152, 105, 0.32);
+}
+
+.page-back::after {
+    background: conic-gradient(
+        from var(--page-back-angle),
+        transparent 0deg,
+        transparent 190deg,
+        rgba(179, 152, 105, 0.15) 250deg,
+        #b39869 310deg,
+        #f6e7bd 345deg,
+        #fffaf0 355deg,
+        transparent 360deg
+    );
+    filter: drop-shadow(0 0 4px rgba(214, 189, 140, 0.75));
+    animation: page-back-snake 3.6s linear infinite;
+}
+
+@keyframes page-back-snake {
+    to {
+        --page-back-angle: 360deg;
+    }
 }
 
 .page-back-arrow {
     display: grid;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     place-items: center;
-    border: 1px solid rgba(179, 152, 105, 0.6);
+    border: 1px solid rgba(179, 152, 105, 0.55);
     border-radius: 50%;
+    background: #fffdf8;
+    color: #29231d;
     transition:
         transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
-        background-color 260ms ease,
-        border-color 260ms ease;
+        background-color 320ms ease,
+        border-color 320ms ease,
+        color 320ms ease;
 }
 
 .page-back-arrow svg {
@@ -910,7 +974,7 @@ html.has-scroll-reveals .scroll-reveal-item.is-revealed {
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: 1.5;
+    stroke-width: 1.6;
 }
 
 .page-back-label {
@@ -918,78 +982,69 @@ html.has-scroll-reveals .scroll-reveal-item.is-revealed {
     padding: 4px 0;
 }
 
-.page-back-label::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 1px;
-    background: #b39869;
-    content: "";
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
 @media (hover: hover) {
     .page-back:hover {
-        gap: 18px;
+        gap: 16px;
+        box-shadow:
+            0 18px 40px rgba(41, 35, 29, 0.2),
+            0 2px 6px rgba(41, 35, 29, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .page-back:hover::after {
+        animation-duration: 1.4s;
     }
 
     .page-back:hover .page-back-arrow {
-        border-color: #b39869;
+        border-color: #29231d;
+        background: #29231d;
+        color: #f6e7bd;
         transform: translateX(-3px);
-    }
-
-    .page-back:hover .page-back-label::after {
-        transform: scaleX(1);
     }
 }
 
 .page-back:focus-visible {
     outline: 1px solid #b39869;
-    outline-offset: 6px;
+    outline-offset: 5px;
 }
 
 .page-back:active .page-back-arrow {
-    transform: scale(0.94);
+    transform: scale(0.92);
 }
 
-/* Sur fond sombre (hero de l'Event Planner) */
+/* L'en-tête se cache au défilement (mobile) : le bouton remonte avec lui */
+body:has(.hero-header.is-scroll-hidden) .page-back {
+    transform: translateY(calc(-58px - 4px));
+}
+
+/* Sur fond sombre (hero de l'Event Planner) : même pilule, rien de spécial */
 .page-back.page-back-on-dark {
-    position: absolute;
-    top: calc(58px + clamp(18px, 3vw, 32px));
-    left: clamp(24px, 10vw, 150px);
-    margin: 0;
-    color: #fff;
-}
-
-.page-back.page-back-on-dark .page-back-arrow {
-    border-color: rgba(255, 255, 255, 0.45);
-    background: rgba(22, 19, 16, 0.25);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-}
-
-.page-back.page-back-on-dark .page-back-label::after {
-    background: #e8d5a5;
+    color: #29231d;
 }
 
 @media (max-width: 800px) {
     .page-back {
-        margin-top: 10px;
+        top: calc(50px + 12px);
+        left: 14px;
+        height: 42px;
+        padding: 0 16px 0 5px;
         font-size: 10px;
         gap: 10px;
     }
 
     .page-back-arrow {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
     }
 
-    .page-back.page-back-on-dark {
-        top: calc(50px + 16px);
-        left: 20px;
-        margin-top: 0;
+    body:has(.hero-header.is-scroll-hidden) .page-back {
+        transform: translateY(calc(-50px - 2px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-back::after {
+        animation: none;
+        --page-back-angle: 120deg;
     }
 }

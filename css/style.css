@@ -241,9 +241,11 @@ main {
         min-height: 270svh;
     }
 
+    /* L'image démarre aux voilages et aux lustres (le haut du plafond reste hors cadre) */
     .hero::before {
+        top: -40vw;
         background-size: cover;
-        background-position: center 15%;
+        background-position: center top;
         transform: none;
     }
 }
