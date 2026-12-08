@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coco-miracles-site-v98';
+const CACHE_NAME = 'coco-miracles-site-v99';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const CORE_ASSETS = [
     './index.html',
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
     './css/style.css?v=blur-fade-v2',
     './css/galleries.css?v=titles-spacing-v1',
     './css/footer.css?v=ambroise-v2',
-    './css/site-header.css?v=titles-v2',
+    './css/site-header.css?v=page-back-v1',
     './js/network.js?v=network-v1',
     './js/site-header.js?v=consult-v1',
     './js/footer.js?v=footer-v1',

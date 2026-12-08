@@ -865,3 +865,131 @@ html.has-scroll-reveals .scroll-reveal-item.is-revealed {
         letter-spacing: 0.04em;
     }
 }
+
+/* =====================================================================
+   Bouton « Retour » (pages intérieures uniquement, jamais sur l'accueil)
+   Flèche fine + libellé en capitales espacées ; au survol la flèche
+   s'écarte et un filet doré se dessine sous le mot.
+   ===================================================================== */
+.page-back {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    margin: 0 0 clamp(22px, 3vw, 36px);
+    padding: 8px 0;
+    align-items: center;
+    gap: 12px;
+    color: #29231d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: gap 420ms cubic-bezier(0.2, 0.8, 0.2, 1), color 260ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-back-arrow {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(179, 152, 105, 0.6);
+    border-radius: 50%;
+    transition:
+        transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 260ms ease,
+        border-color 260ms ease;
+}
+
+.page-back-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.page-back-label {
+    position: relative;
+    padding: 4px 0;
+}
+
+.page-back-label::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: #b39869;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+    .page-back:hover {
+        gap: 18px;
+    }
+
+    .page-back:hover .page-back-arrow {
+        border-color: #b39869;
+        transform: translateX(-3px);
+    }
+
+    .page-back:hover .page-back-label::after {
+        transform: scaleX(1);
+    }
+}
+
+.page-back:focus-visible {
+    outline: 1px solid #b39869;
+    outline-offset: 6px;
+}
+
+.page-back:active .page-back-arrow {
+    transform: scale(0.94);
+}
+
+/* Sur fond sombre (hero de l'Event Planner) */
+.page-back.page-back-on-dark {
+    position: absolute;
+    top: calc(58px + clamp(18px, 3vw, 32px));
+    left: clamp(24px, 10vw, 150px);
+    margin: 0;
+    color: #fff;
+}
+
+.page-back.page-back-on-dark .page-back-arrow {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(22, 19, 16, 0.25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.page-back.page-back-on-dark .page-back-label::after {
+    background: #e8d5a5;
+}
+
+@media (max-width: 800px) {
+    .page-back {
+        margin-top: 10px;
+        font-size: 10px;
+        gap: 10px;
+    }
+
+    .page-back-arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    .page-back.page-back-on-dark {
+        top: calc(50px + 16px);
+        left: 20px;
+        margin-top: 0;
+    }
+}
