@@ -1,12 +1,12 @@
-const CACHE_NAME = 'coco-miracles-site-v112';
+const CACHE_NAME = 'coco-miracles-site-v115';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const CORE_ASSETS = [
     './index.html',
     './galerie-portfolio.html',
     './galerie-beaute.html',
     './event-planner.html',
-    './css/style.css?v=socials-mobile-v1',
-    './css/galleries.css?v=titles-spacing-v1',
+    './css/style.css?v=fluidity-v1',
+    './css/galleries.css?v=fluidity-v1',
     './css/footer.css?v=ambroise-v2',
     './css/site-header.css?v=page-back-v2',
     './js/network.js?v=network-v1',
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
     './js/portfolio-videos.js?v=local-video-gallery-v3',
     './js/portfolio-gallery.js?v=play-now-v1',
     './js/beauty-videos.js?v=beauty-gallery-v2',
-    './js/main.js?v=socials-light-v2',
+    './js/main.js?v=fluidity-v1',
     './js/detail-content.js?v=detail-content-v3',
     './js/detail-sheet.js?v=detail-sheet-v1',
     './js/page-reveal.js?v=page-reveal-v4',
@@ -24,7 +24,7 @@ const CORE_ASSETS = [
     './js/text-roll.js?v=text-roll-v5',
     './js/nav-transition.js?v=nav-transition-v3',
     './js/rose-snow.js?v=lazy-network-v1',
-    './asset/bg/new-optimized.webp',
+    './asset/bg/new-optimized-dim.webp',
     './gg.webp',
     './asset/bg/reception-lustres.jpg',
     './asset/logo/logo-coco.webp',

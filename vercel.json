@@ -41,5 +41,27 @@
       "destination": "/galerie-portfolio.html",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/event-planner.html",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/galerie-beaute.html",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/galerie-portfolio.html",
+      "destination": "/maintenance.html"
+    }
   ]
 }

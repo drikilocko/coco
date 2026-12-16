@@ -15,10 +15,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=preloader-24h-v1">
-    <link rel="stylesheet" href="css/galleries.css?v=titles-spacing-v1">
+    <link rel="stylesheet" href="css/style.css?v=fluidity-v1">
+    <link rel="stylesheet" href="css/galleries.css?v=fluidity-v1">
     <link rel="stylesheet" href="css/footer.css?v=ambroise-v2">
     <link rel="stylesheet" href="css/site-header.css?v=page-back-v2">
+    <link rel="stylesheet" href="css/realisations.css?v=project-sheet-v2">
     <link rel="stylesheet" href="css/chat.css?v=titles-v2">
     <script src="js/network.js?v=network-v1"></script>
     <script src="js/site-header.js?v=home-return-v1" defer></script>
@@ -38,6 +39,15 @@
         try { seen = Number(localStorage.getItem('coco-preloader-at')) || 0; } catch (e) {}
         var skip = seen > 0 && Date.now() - seen < 24 * 60 * 60 * 1000;
         document.documentElement.classList.add('js', skip ? 'preloader-skip' : 'page-preloading');
+
+        if (!skip) {
+            window.setTimeout(function () {
+                var preloader = document.querySelector('.page-preloader');
+                if (preloader) preloader.remove();
+                document.documentElement.classList.remove('page-preloading');
+                document.documentElement.classList.add('page-preloader-done');
+            }, 8000);
+        }
     })();</script>
     <script src="js/rose-snow.js?v=lazy-network-v1" defer></script>
 </head>
@@ -647,7 +657,7 @@
                     <figcaption>
                         <span>01 / Banquets &amp; Mariages Chic</span><strong>Équilibre Naturel &amp; Raffinement Moderne</strong>
                         <p>Vert Sauge &amp; Blanc Pur</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Équilibre Naturel &amp; Raffinement Moderne" data-detail-description="Une scénographie raffinée mariant l’intensité d’un nappage vert sauge drapé à la douceur de compositions florales blanches sous une lumière tamisée et chaleureuse. Signature : Vert Sauge &amp; Blanc Pur." data-detail-image="asset/realisations/realisation-01.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -655,7 +665,7 @@
                     <figcaption>
                         <span>02 / Scénographie &amp; Ciel de Drapés</span><strong>Ciel de Drapés &amp; Ambiance Warm Boho</strong>
                         <p>Sable Neutre &amp; Macramé</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Ciel de Drapés &amp; Ambiance Warm Boho" data-detail-description="Transformation spectaculaire du plafond grâce à une voilure beige sable structurée par des luminaires en macramé et rotin pour une atmosphère immersive et intime. Signature : Sable Neutre &amp; Macramé." data-detail-image="asset/realisations/realisation-02.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -663,7 +673,7 @@
                     <figcaption>
                         <span>03 / Mariages d’Exception</span><strong>Écrin Drapé &amp; Nuage de Gypsophile</strong>
                         <p>Voile Nude &amp; Gypsophile</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Écrin Drapé &amp; Nuage de Gypsophile" data-detail-description="Un arrière-plan sculpté dans du voilage beige nude, habillé d’une guirlande florale généreuse et de bougies vacillantes pour mettre à l’honneur la table des mariés. Signature : Voile Nude &amp; Gypsophile." data-detail-image="asset/realisations/realisation-03.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -671,7 +681,7 @@
                     <figcaption>
                         <span>04 / Soirées de Gala &amp; Prestige</span><strong>Prestige Ébène &amp; Éclat de Cristal</strong>
                         <p>Velours Noir &amp; Cristal</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Prestige Ébène &amp; Éclat de Cristal" data-detail-description="Un jeu audacieux de contrastes alliant chaises en velours noir, suspension végétale et lustre en cristal majestueux pour une réception haut de gamme. Signature : Velours Noir &amp; Cristal." data-detail-image="asset/realisations/realisation-04.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -679,7 +689,7 @@
                     <figcaption>
                         <span>05 / Baby Shower &amp; Anniversaires</span><strong>Baby Shower Féérique &amp; Accents Oursons</strong>
                         <p>Nuances Ciel &amp; Oursons</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Baby Shower Féérique &amp; Accents Oursons" data-detail-description="Un décor doux et ludique mariant nuances bleu ciel, structures d’oriflammes personnalisées, doudous en peluche et arts de la table soignés. Signature : Nuances Ciel &amp; Oursons." data-detail-image="asset/realisations/realisation-05.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -687,7 +697,7 @@
                     <figcaption>
                         <span>06 / Sweet Tables &amp; Anniversaires</span><strong>Douceur Gourmande &amp; Candy Cart</strong>
                         <p>Rose Poudré &amp; Friandises</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Douceur Gourmande &amp; Candy Cart" data-detail-description="Charrette à friandises habillée d’une cascade de ballons pastel et parasols suspendus pour une ambiance enfantine festive et raffinée. Signature : Rose Poudré &amp; Friandises." data-detail-image="asset/realisations/realisation-06.webp">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -695,7 +705,7 @@
                     <figcaption>
                         <span>07 / Art Floral &amp; Bohème Chic</span><strong>Suspension Florale &amp; Nuances Terracotta</strong>
                         <p>Terracotta &amp; Rotin Tressé</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Suspension Florale &amp; Nuances Terracotta" data-detail-description="Une structure florale suspendue spectaculaire combinant panier tressé, roses terracotta, fleurs de champ et feuillages d’eucalyptus. Signature : Terracotta &amp; Rotin Tressé." data-detail-image="asset/realisations/realisation-07.jpg">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -703,7 +713,7 @@
                     <figcaption>
                         <span>08 / Événements en Extérieur &amp; Banquets</span><strong>Banquet Extérieur &amp; Touche Tropicale</strong>
                         <p>Raphia &amp; Verrerie Ciselée</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Banquet Extérieur &amp; Touche Tropicale" data-detail-description="Une longue table dressée sous la frondaison des palmiers, habillée de sous-plats en raphia et de verrerie ciselée pour un déjeuner d’exception au grand air. Signature : Raphia &amp; Verrerie Ciselée." data-detail-image="asset/realisations/realisation-08.jpg">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
                 <figure class="realisation-card">
@@ -711,7 +721,7 @@
                     <figcaption>
                         <span>09 / Art de la Table &amp; Détails</span><strong>Précision des Détails &amp; Art de la Table</strong>
                         <p>Bleu Nuit &amp; Or</p>
-                        <button class="home-detail-link" type="button" data-detail-title="Précision des Détails &amp; Art de la Table" data-detail-description="Compositions florales en hauteur sur structures géométriques, accompagnées d’un serviettage bleu nuit et d’une couverterie dorée sur table laquée blanche. Signature : Bleu Nuit &amp; Or." data-detail-image="asset/realisations/realisation-09.jpg">Lire plus</button>
+                        <span class="home-detail-link">Voir le projet</span>
                     </figcaption>
                 </figure>
             </div>
@@ -726,22 +736,22 @@
             <div class="logo-marquee-track">
                 <div class="logo-marquee-group">
                     <img src="logo/0x0.webp" alt="Logo partenaire 1" loading="lazy" decoding="async">
-                    <img src="logo/1.webp" alt="Logo partenaire 2" loading="lazy" decoding="async">
-                    <img src="logo/2.webp" alt="Logo partenaire 3" loading="lazy" decoding="async">
-                    <img src="logo/3.webp" alt="Logo partenaire 4" loading="lazy" decoding="async">
-                    <img src="logo/4.webp" alt="Logo partenaire 5" loading="lazy" decoding="async">
-                    <img src="logo/5.webp" alt="Logo partenaire 6" loading="lazy" decoding="async">
-                    <img src="logo/6.webp" alt="Logo partenaire 7" loading="lazy" decoding="async">
+                    <img src="logo/1-360.webp" alt="Logo partenaire 2" loading="lazy" decoding="async">
+                    <img src="logo/2-360.webp" alt="Logo partenaire 3" loading="lazy" decoding="async">
+                    <img src="logo/3-360.webp" alt="Logo partenaire 4" loading="lazy" decoding="async">
+                    <img src="logo/4-360.webp" alt="Logo partenaire 5" loading="lazy" decoding="async">
+                    <img src="logo/5-360.webp" alt="Logo partenaire 6" loading="lazy" decoding="async">
+                    <img src="logo/6-360.webp" alt="Logo partenaire 7" loading="lazy" decoding="async">
                     <img src="logo/67ab0bf40eae00e24111a42d_HT%20logo-880x125-transparent.webp" alt="Logo partenaire 8" loading="lazy" decoding="async">
                 </div>
                 <div class="logo-marquee-group" aria-hidden="true">
                     <img src="logo/0x0.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/1.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/2.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/3.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/4.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/5.webp" alt="" loading="lazy" decoding="async">
-                    <img src="logo/6.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/1-360.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/2-360.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/3-360.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/4-360.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/5-360.webp" alt="" loading="lazy" decoding="async">
+                    <img src="logo/6-360.webp" alt="" loading="lazy" decoding="async">
                     <img src="logo/67ab0bf40eae00e24111a42d_HT%20logo-880x125-transparent.webp" alt="" loading="lazy" decoding="async">
                 </div>
             </div>
@@ -1257,7 +1267,35 @@
     <script src="js/beauty-videos.js?v=beauty-gallery-v2" defer></script>
     <script src="js/detail-content.js?v=detail-content-v3" defer></script>
     <script src="js/chatbot.js?v=chat-all-pages-v1" defer></script>
-    <script src="js/main.js?v=preloader-24h-v1" defer></script>
+    <dialog class="project-sheet" id="project-sheet" aria-labelledby="project-sheet-title">
+        <header class="project-sheet-top">
+            <p class="project-sheet-services"><span class="project-sheet-services-list"></span><span class="project-sheet-in"></span></p>
+            <div class="project-sheet-top-right">
+                <button class="project-sheet-nav project-sheet-prev" type="button" aria-label="Projet précédent"><span aria-hidden="true">←</span><span class="project-sheet-nav-label">Précédent</span></button>
+                <span class="project-sheet-step" aria-live="polite"></span>
+                <button class="project-sheet-nav project-sheet-next" type="button" aria-label="Projet suivant"><span class="project-sheet-nav-label">Suivant</span><span aria-hidden="true">→</span></button>
+                <button class="project-sheet-close" type="button">Fermer <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+            </div>
+        </header>
+        <div class="project-sheet-stage">
+            <div class="project-sheet-track" aria-label="Images du projet"></div>
+            <div class="project-sheet-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <footer class="project-sheet-bottom">
+            <div class="project-sheet-info">
+                <h2 class="project-sheet-title" id="project-sheet-title"></h2>
+                <p class="project-sheet-description"></p>
+                <p class="project-sheet-signature"></p>
+                <button class="project-sheet-more" type="button" aria-expanded="false">Lire plus</button>
+            </div>
+            <div class="project-sheet-actions">
+                <a class="project-sheet-action project-sheet-action-link project-sheet-ask" href="https://wa.me/22890499996" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>Demander ce décor</span></a>
+                <a class="project-sheet-action project-sheet-action-box project-sheet-plan" href="#project-contact-title"><span aria-hidden="true">↳</span><span>Organiser mon événement</span></a>
+            </div>
+        </footer>
+    </dialog>
+    <script src="js/realisations.js?v=project-sheet-v2" defer></script>
+    <script src="js/main.js?v=fluidity-v1" defer></script>
     <script src="js/text-roll.js?v=text-roll-v5" defer></script>
     <script src="js/nav-transition.js?v=nav-transition-v3" defer></script>
 </body>
