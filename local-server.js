@@ -187,7 +187,9 @@ function serveStatic(req, res, pathname) {
         return;
     }
 
-    const relativePath = decodedPath === '/' ? 'index.html' : decodedPath.slice(1);
+    const relativePath = decodedPath === '/' || decodedPath === '/index.html'
+        ? 'index-full.html'
+        : decodedPath.slice(1);
     const filePath = path.resolve(ROOT, relativePath);
     if (!filePath.startsWith(`${ROOT}${path.sep}`)) {
         res.writeHead(404).end('Not found');
