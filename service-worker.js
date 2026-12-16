@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coco-miracles-site-v115';
+const CACHE_NAME = 'coco-miracles-site-v116';
 const NAVIGATION_TIMEOUT_MS = 4000;
 const CORE_ASSETS = [
     './index.html',
